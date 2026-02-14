@@ -1,0 +1,408 @@
+/* styles.css */
+/* ========== PRINT-SAFE A1 LAYOUT (fixed line breaks) ========== */
+:root{
+    --page-w: 594mm;
+    --page-h: 841mm;
+  
+    --ink: #111;
+    --muted: #3a3a3a;
+    --line: #d7d7d7;
+    --panel: #ffffff;
+    --panel2: #fbfbfb;
+  
+    --ok: #0a7a3c;
+    --warn: #b42318;
+  
+    --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  
+  /* Page size fixed for print */
+  @page{
+    size: A1 portrait;
+    margin: 0;
+  }
+  
+  html, body{
+    margin: 0;
+    padding: 0;
+    background: #f2f2f2;
+    font-family: var(--font);
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  a{
+    color: #0b57d0;
+    text-decoration: underline;
+    word-break: break-all;
+  }
+  a:visited{ color: #0b57d0; }
+  
+  .no-print{ display: block; }
+  @media print{
+    body{ background: #fff; }
+    .no-print{ display: none !important; }
+  }
+  
+  /* Screen toolbar */
+  .toolbar{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffffcc;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chip{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+  }
+  .btn{
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn:hover{ background: #f6f6f6; }
+  
+  .dot{
+    width: 8px; height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .dot-ok{ background: var(--ok); }
+  .dot-warn{ background: var(--warn); }
+  
+  /* A1 page */
+  .page{
+    width: var(--page-w);
+    height: var(--page-h);
+    background: #fff;
+    margin: 10mm auto;              /* screen only */
+    box-shadow: 0 10px 40px rgba(0,0,0,.18);
+    overflow: hidden;               /* prevent accidental page breaks */
+    box-sizing: border-box;
+    padding: 14mm 14mm 12mm 14mm;   /* internal margin */
+  }
+  @media print{
+    .page{
+      margin: 0;
+      box-shadow: none;
+    }
+  }
+  
+  /* Header */
+  .header{
+    height: 112mm;
+    border: 1px solid var(--line);
+    border-radius: 6mm;
+    padding: 8mm 8mm 6mm 8mm;
+    box-sizing: border-box;
+    background: var(--panel2);
+  
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 10mm;
+  }
+  .suptitle{
+    font-size: 12pt;
+    color: var(--muted);
+    letter-spacing: .02em;
+    margin-bottom: 2mm;
+  }
+  h1{
+    margin: 0;
+    font-size: 28pt;
+    line-height: 1.12;
+    letter-spacing: .01em;
+  }
+  .thin{ font-weight: 500; color: var(--muted); }
+  
+  .hero-kpis{
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 4mm;
+  }
+  .kpi{
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 4mm 4.5mm;
+    background: #fff;
+    box-sizing: border-box;
+  }
+  .kpi-label{
+    font-size: 11.5pt;
+    color: var(--muted);
+    margin-bottom: 1.2mm;
+  }
+  .kpi-value{
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: .01em;
+  }
+  .kpi-foot{
+    margin-top: 1.2mm;
+    font-size: 10.5pt;
+    color: var(--muted);
+    line-height: 1.25;
+  }
+  
+  /* Body grid (fixed heights to preserve line breaks/avoid reflow) */
+  .grid{
+    margin-top: 8mm;
+    height: calc(var(--page-h) - 112mm - 14mm - 12mm - 8mm); /* page minus header/padding/margins */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 62mm 62mm 190mm 172mm 110mm; /* fixed blocks */
+    gap: 6mm;
+  }
+  
+  .card{
+    border: 1px solid var(--line);
+    border-radius: 6mm;
+    padding: 6mm 6mm 5mm 6mm;
+    box-sizing: border-box;
+    background: #fff;
+    overflow: hidden; /* never push outside */
+  }
+  .span2{ grid-column: 1 / -1; }
+  
+  h2{
+    margin: 0 0 3mm 0;
+    font-size: 14.5pt;
+    letter-spacing: .01em;
+  }
+  .body{
+    margin: 0;
+    font-size: 11.2pt;
+    line-height: 1.35;
+    color: #222;
+  }
+  .bul{
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+    font-size: 11.2pt;
+    line-height: 1.35;
+    color: #222;
+  }
+  .bul li{ margin: 0 0 2mm 0; }
+  
+  /* references */
+  .refs{
+    margin-top: 3mm;
+    font-size: 9.6pt;
+    line-height: 1.25;
+    color: var(--muted);
+  }
+  .refs .dot{ vertical-align: -1px; margin-right: 6px; }
+  
+  /* Compare table */
+  .compare{
+    margin-top: 3mm;
+    display: grid;
+    grid-template-columns: 30mm 1fr 1fr 1.2fr;
+    gap: 3mm;
+    font-size: 10.6pt;
+    line-height: 1.28;
+  }
+  .col{
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3mm 3.5mm;
+    box-sizing: border-box;
+    background: #fff;
+  }
+  .col.head{
+    font-weight: 800;
+    background: var(--panel2);
+  }
+  .col.key{
+    font-weight: 800;
+    background: #fafafa;
+  }
+  .srcline{
+    margin-top: 1.8mm;
+    font-size: 9.2pt;
+    color: var(--muted);
+  }
+  
+  /* Notes */
+  .note-box{
+    margin-top: 4mm;
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3mm 3.5mm;
+    background: var(--panel2);
+    font-size: 10.8pt;
+    line-height: 1.3;
+    color: #222;
+  }
+  
+  /* Market blocks */
+  .market{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 3mm;
+  }
+  .mblock{
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3.5mm;
+    background: #fff;
+  }
+  .mhead{ font-size: 11pt; font-weight: 800; margin-bottom: 1.5mm; }
+  .mval{ font-size: 11.5pt; line-height: 1.25; }
+  .msrc{ margin-top: 1.5mm; font-size: 9.4pt; color: var(--muted); }
+  
+  /* Fermi */
+  .fermi{
+    margin-top: 4mm;
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 5mm;
+  }
+  .fermi-title{
+    font-size: 11.5pt;
+    font-weight: 800;
+    margin-bottom: 2mm;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fermi-row{
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3mm 3.5mm;
+    background: #fff;
+    margin-bottom: 3mm;
+  }
+  .fermi-label{
+    font-size: 10.6pt;
+    font-weight: 800;
+    margin-bottom: 1.2mm;
+  }
+  .fermi-text{
+    font-size: 10.8pt;
+    line-height: 1.28;
+  }
+  .fermi-foot{
+    font-size: 9.2pt;
+    line-height: 1.25;
+    color: var(--muted);
+  }
+  .taxbox{
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3mm 3.5mm;
+    background: var(--panel2);
+  }
+  .taxhead{ font-size: 11pt; font-weight: 800; margin-bottom: 1.5mm; }
+  .taxtext{ font-size: 10.8pt; line-height: 1.28; }
+  .taxsrc{ margin-top: 2mm; font-size: 9.2pt; color: var(--muted); }
+  
+  /* Tri discussion */
+  .tri3{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 3mm;
+  }
+  .pane{
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3mm 3.5mm;
+    background: #fff;
+  }
+  .ptitle{ font-size: 11pt; font-weight: 800; margin-bottom: 1.5mm; }
+  .pbody{ font-size: 10.7pt; line-height: 1.28; }
+  .psrc{ margin-top: 2mm; font-size: 9.2pt; color: var(--muted); }
+  
+  /* Policy checklist */
+  .policybox{
+    margin-top: 4mm;
+    border: 1px solid var(--line);
+    border-radius: 4mm;
+    padding: 3mm 3.5mm;
+    background: var(--panel2);
+  }
+  .policytitle{
+    font-size: 11pt;
+    font-weight: 800;
+    margin-bottom: 2mm;
+  }
+  .policygrid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 3mm;
+  }
+  .pcell{
+    border: 1px solid var(--line);
+    border-radius: 3.5mm;
+    padding: 2.6mm 3mm;
+    background: #fff;
+    font-size: 10.4pt;
+    line-height: 1.25;
+  }
+  .pcell.span2{ grid-column: span 2; }
+  
+  /* Ordered list */
+  .ol{
+    margin: 2mm 0 0 6mm;
+    padding: 0;
+    font-size: 11.2pt;
+    line-height: 1.35;
+  }
+  .ol li{ margin: 0 0 2mm 0; }
+  
+  /* Footer */
+  .footer{
+    position: absolute; /* anchor to bottom inside the fixed page */
+    left: 14mm; right: 14mm;
+    bottom: 12mm;
+    height: 64mm;
+  
+    border: 1px solid var(--line);
+    border-radius: 6mm;
+    padding: 5mm 6mm;
+    box-sizing: border-box;
+    background: #fff;
+  }
+  .foot-title{
+    font-size: 12pt;
+    font-weight: 800;
+    margin-bottom: 2mm;
+  }
+  .foot-cols{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+  }
+  .foot-item{
+    font-size: 9.4pt;
+    line-height: 1.25;
+    color: #222;
+    margin-bottom: 1.4mm;
+  }
+  .foot-note{
+    margin-top: 2mm;
+    font-size: 9.2pt;
+    color: var(--muted);
+    line-height: 1.2;
+  }
+  
